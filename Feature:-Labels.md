@@ -19,7 +19,10 @@ From the standpoint of building/deploying/scaling an application consisting of a
 * Swarm currently uses environment variables.  Should we do the same?
 * If adding scheduling/allocation hints via labels, should those be stripped out during actual deploy to avoid polluting real labels?  If we do this, then when we eventually create a swarm scheduler API call to cattle, we may experience a different behavior since we won't be able to strip those out.
 
-# Functional spec
+# Functional design
+
+## Labels/tagging versus clustering
+Some work has already gone into clustering.  However, it reuse clustering for labeling, it would just provide labels for hosts rather than containers.  Perhaps, labeling/tagging should be an entirely different axis from clustering.  Especially, since the labeling metadata is publicly exposed within docker.
 
 ## Environment variable definition
 
