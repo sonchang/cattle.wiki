@@ -34,7 +34,7 @@ where label_key can be a custom value or one of the following standard ones sour
 * Links: --link=dependency:alias
 * Shared network stack: --net=container:dependency
 
-**Additional research:** How to obtain *docker info* info since this seems to different from the host information we're currently gathering (see below)
+**Additional research:** Docker GET /exec/(id)/json returns info that is gathered by the **docker info** command.  However, how do we obtain this info without first deploying a container?
 
 *Potentially phase 2: Support for **go** regular expressions*
 
