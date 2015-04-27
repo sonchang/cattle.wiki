@@ -4,6 +4,10 @@
 From the standpoint of building/deploying/scaling an application consisting of a bunch of micro-services, we want to allow users fine grained control over the deployment of the containers running these micro-services.  Often these containers have very specific deployment requirements in order to inter-operate with each other (for example, port requirements, volume requirements, etc...)
 
 ## Considerations
+* Handle existing container dependencies
+  * Shared volumes: --volumes-from=dependency
+  * Links: --link=dependency:alias
+  * Shared network stack: --net=container:dependency
 * Try to be compatible with docker swarm's specifications for filtering
 * Try to provide capabilities somewhat equivalent to fleet and kubernetes
 
@@ -26,15 +30,6 @@ where label_key can be a custom value or one of the following standard ones sour
 -e affinity:image={image_name or id}
 
 *Phase 1: Support for soft affinities via the ~ expression*
-
-**Question:** Does "port filter" need to be specified? or is it always enforced?
-
-**Question:** Are dependency filters declared using a new cmdline parameter?
-* Shared volumes: --volumes-from=dependency
-* Links: --link=dependency:alias
-* Shared network stack: --net=container:dependency
-
-**Question/Additional thought:** How to mix/match different constraints?
 
 **Additional research:** Docker GET /exec/(id)/json returns info that is gathered by the **docker info** command.  However, how do we obtain this info without first deploying a container?
 
