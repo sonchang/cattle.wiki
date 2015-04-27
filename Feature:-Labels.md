@@ -1,3 +1,10 @@
+# Questions/comments
+
+* Importing of docker daemon labels into cattle
+* Swarm currently uses environment variables.  Should we do the same?
+* If adding scheduling/allocation hints via labels, should those be stripped out during actual deploy to avoid polluting real labels?  If we do this, then when we eventually create a swarm scheduler API call to cattle, we may experience a different behavior since we won't be able to strip those out.
+
+
 ##New models
 * 'label' with fields 'name', 'type'
   * 'name': name of the label
