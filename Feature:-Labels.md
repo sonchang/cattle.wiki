@@ -1,28 +1,19 @@
-# Questions/comments
+# Overview
+
+## Why?
+From the standpoint of building/deploying/scaling an application consisting of a bunch of micro-services, we want to allow users fine grained control over the deployment of the containers running these micro-services.  Often these containers have very specific deployment requirements in order to inter-operate with each other (for example, port requirements, volume requirements, etc...)
+
+## Considerations
+* Try to be compatible with docker swarm's specifications for filtering
+* Try to provide capabilities somewhat equivalent to fleet and kubernetes
+
+# Outstanding questions/comments
 
 * Importing of docker daemon labels into cattle
 * Swarm currently uses environment variables.  Should we do the same?
 * If adding scheduling/allocation hints via labels, should those be stripped out during actual deploy to avoid polluting real labels?  If we do this, then when we eventually create a swarm scheduler API call to cattle, we may experience a different behavior since we won't be able to strip those out.
 
-
-##New models
-* 'label' with fields 'name', 'type'
-  * 'name': name of the label
-  * 'type': TBD whether we should keep this or not
-* 'instancelabelmap'
-* 'hostlabelmap'
-
-Basically, allows you associate label(s) to instances or hosts.
-
-## Public API
-'container': New actions 'addlabel', 'removelabel'
-
-'host': New actions 'addlabel', 'removelabel'
-
-'label': Simplified process lifecycle: create/remove
-
-## Why?
-To be able to use the labels to help specify rules/filters for the scheduling of container deployments
+# Functional spec
 
 ## Environment variable definition
 
@@ -70,7 +61,26 @@ Labels support (same as swarm's)
 
 **Question:** Are there additional capabilities that label variable substitutions provide that can't be accomplished by glob-matching / regex
 
-#Appendix#
+# Implementation
+##New models
+* 'label' with fields 'name', 'type'
+  * 'name': name of the label
+  * 'type': TBD whether we should keep this or not
+* 'instancelabelmap'
+* 'hostlabelmap'
+
+* labels for images?
+
+Basically, allows you associate label(s) to instances or hosts.
+
+## Public API
+'container': New actions 'addlabel', 'removelabel'
+
+'host': New actions 'addlabel', 'removelabel'
+
+'label': Simplified process lifecycle: create/remove
+
+# Appendix
 
 Sample host information:
 
