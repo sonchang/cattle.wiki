@@ -36,7 +36,7 @@ where label_key can be a custom value or one of the following standard ones sour
 
 **Additional research:** Docker GET /exec/(id)/json returns info that is gathered by the **docker info** command.  However, how do we obtain this info without first deploying a container?
 
-*Potentially phase 2: Support for **go** regular expressions*
+*Potentially phase 2: Support for* **go** *regular expressions*
 
 #Appendix#
 
