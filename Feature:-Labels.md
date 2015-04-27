@@ -18,6 +18,8 @@ Basically, allows you associate label(s) to instances or hosts.
 To be able to use the labels to help specify rules/filters for the scheduling of container deployments
 
 ## Environment variable definition
+
+### Swarm type constraints
 -e constraint:{label_key==label_value}
 where label_key can be a custom value or one of the following standard ones sourced from **docker info** : storagedriver, executiondriver, kernelversion, operatingsystem
 
@@ -34,9 +36,32 @@ where label_key can be a custom value or one of the following standard ones sour
 * Links: --link=dependency:alias
 * Shared network stack: --net=container:dependency
 
+**Question/Additional thought:** How to mix/match different constraints?
+
 **Additional research:** Docker GET /exec/(id)/json returns info that is gathered by the **docker info** command.  However, how do we obtain this info without first deploying a container?
 
 *Potentially phase 2: Support for* **go** *regular expressions*
+
+### Fleet / systemd considerations
+
+| Option Name | Description |
+|-------------|-------------|
+| `MachineID` | Require the unit be scheduled to the machine identified by the given string. |
+| `MachineOf` | Limit eligible machines to the one that hosts a specific unit. |
+| `MachineMetadata` | Limit eligible machines to those with this specific metadata. |
+| `Conflicts` | Prevent a unit from being collocated with other units using glob-matching on the other unit names. |
+| `Global` | Schedule this unit on all agents in the cluster. A unit is considered invalid if options other than `MachineMetadata` are provided alongside `Global=true`. |
+
+* MachineID: accomplished via matching of tag/label of host
+* MachineOf: accomplished via matching of tag/label of container
+* MachineMetadata: accomplished via matching of tag/label of hosts all having same tag/label
+* Conflicts: Negative matches of above
+
+## Kubernetes type scheduling
+
+Labels support (same as swarm's)
+
+**Question:** Are there additional capabilities that label variable substitutions provide that can't be accomplished by glob-matching / regex
 
 #Appendix#
 
