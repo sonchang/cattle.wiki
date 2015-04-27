@@ -5,10 +5,11 @@ From the standpoint of building/deploying/scaling an application consisting of a
 
 ## Considerations
 * Handle existing container dependencies
-  * Shared volumes: --volumes-from=dependency
-  * Links: --link=dependency:alias
-  * Shared network stack: --net=container:dependency
   * Port conflicts
+  * Shared volumes: --volumes-from=dependency
+  * *Links: --link=dependency:alias*
+  * *Shared network stack: --net=container:dependency*
+
 * Try to be compatible with docker swarm's specifications for filtering
 * Try to provide capabilities somewhat equivalent to fleet and kubernetes
 
