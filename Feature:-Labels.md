@@ -22,7 +22,13 @@ From the standpoint of building/deploying/scaling an application consisting of a
 # Functional design
 
 ## Labels/tagging versus clustering
-Some work has already gone into clustering.  However, it reuse clustering for labeling, it would just provide labels for hosts rather than containers.  Perhaps, labeling/tagging should be an entirely different axis from clustering.  Especially, since the labeling metadata is publicly exposed within docker.
+**Question:** Should we use cattle's existing clustering framework for labeling?
+
+I don't think we should do this for multiple reasons:
+* Currently, a cluster is also considered as a host.  This means it has an entirely different deployment mechanism for containers.  We choose one specific 'host' or 'cluster' to deploy to.  On the other hand, with labeling, there's much greater flexibility in terms of how the label is treated including wildcarding or regular expressions.  Also, treating a cluster as a label is limiting the labeling to just hosts as opposed to including containers.
+* Labels are currently publicly exposed within docker.  Similarly, clusters are publicly exposed within cattle.  Intermixing the two would cause much confusion.
+
+Ultimately, labeling/tagging should be an entirely different axis from clustering.
 
 ## Environment variable definition
 
