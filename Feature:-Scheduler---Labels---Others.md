@@ -175,3 +175,6 @@ Sample Kubernetes replication controller config:
         # The api server enforces this constraint.
         labels:
           name: nginx
+
+# References
+https://github.com/GoogleCloudPlatform/kubernetes/blob/master/examples/walkthrough/k8s201.md
