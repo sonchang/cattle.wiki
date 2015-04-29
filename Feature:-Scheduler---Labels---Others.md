@@ -35,7 +35,11 @@ Ultimately, labeling/tagging should be an entirely different axis from clusterin
 -e constraint:{label_key==label_value}
 where label_key can be a custom value or one of the following standard ones sourced from **docker info** : storagedriver, executiondriver, kernelversion, operatingsystem
 
+*Note: Currently the labels above only apply to host/docker daemon labels.  So we'll have cattle's scheduler do the same except act on our own host labels*
+
 -e affinity:container=={other_container_name or id}
+
+*Note: In addition to other container names, rancher will support container labels too*
 
 -e affinity:image={image_name or id}
 
