@@ -178,3 +178,6 @@ Sample Kubernetes replication controller config:
 
 # References
 https://github.com/GoogleCloudPlatform/kubernetes/blob/master/examples/walkthrough/k8s201.md
+
+https://docs.docker.com/swarm/scheduler/filter/
+
