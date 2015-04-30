@@ -23,16 +23,17 @@ From the standpoint of building/deploying/scaling an application consisting of a
   * Container constraints (where 'foo' is name of container):
     * affinity:container==foo (goes to a host having container named 'foo')
     * affinity:container==label_key=bar (goes to a host having container with label: label_key=bar)
+    * affinity:container!=foo (goes to a host that does not have container 'foo')
+    * affinity:container!=label_key=bar
+
     * affinity:container=~foo
     * affinity:container=~label_key=bar
-    * affinity:container!=foo
-    * affinity:container!=label_key=bar
     * affinity:container!~foo
     * affinity:container!~label_key=bar
   * Host constraints:
     * constraint:label_key==bar (goes to host with label_key=bar)
-    * constraint:label_key=~bar
     * constraint:label_key!=bar
+    * constraint:label_key=~bar
     * constraint:label_key!~bar
 
 * Globbing support (since we won't be supporting regex in beta)?
