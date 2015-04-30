@@ -20,14 +20,20 @@ From the standpoint of building/deploying/scaling an application consisting of a
 * Swarm currently uses environment variables for specifying constraints.  I'm thinking we just do the same for compatibility.
 * image label support?
 * For this beta, is it sufficient to limit to just the following:
-  * affinity:container==foo
-  * affinity:container=~foo
-  * affinity:container!=foo
-  * affinity:container!~foo
-  * constraint:label_key==bar
-  * constraint:label_key=~bar
-  * constraint:label_key!=bar
-  * constraint:label_key!~bar
+  * Container constraints (where 'foo' is name of container):
+    * affinity:container==foo (goes to a host having container named 'foo')
+    * affinity:container==label_key=bar (goes to a host having container with label: label_key=bar)
+    * affinity:container=~foo
+    * affinity:container=~label_key=bar
+    * affinity:container!=foo
+    * affinity:container!=label_key=bar
+    * affinity:container!~foo
+    * affinity:container!~label_key=bar
+  * Host constraints:
+    * constraint:label_key==bar (goes to host with label_key=bar)
+    * constraint:label_key=~bar
+    * constraint:label_key!=bar
+    * constraint:label_key!~bar
 
 * Globbing support (since we won't be supporting regex in beta)?
 
