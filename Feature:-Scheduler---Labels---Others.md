@@ -21,18 +21,20 @@ From the standpoint of building/deploying/scaling an application consisting of a
 * For this beta, is it sufficient to limit to just the following:
   * Container constraints (where 'foo' is name of container):
     * affinity:container==foo (goes to a host having container named 'foo')
-    * affinity:container==label_key=bar (goes to a host having container with label: label_key=bar)
     * affinity:container!=foo (goes to a host that does not have container 'foo')
-    * affinity:container!=label_key=bar
     * affinity:container=~foo
-    * affinity:container=~label_key=bar
     * affinity:container!~foo
-    * affinity:container!~label_key=bar
   * Host constraints:
     * constraint:label_key==bar (goes to host with label_key=bar)
     * constraint:label_key!=bar
     * constraint:label_key=~bar
     * constraint:label_key!~bar
+
+  * Lower priority:
+    * affinity:container_label==key=value (goes to a host having container with label: label_key=bar)
+    * affinity:container_label!=key=value
+    * affinity:container_label=~key=value
+    * affinity:container_label!~key=value
 
 * image label support?
 * Globbing support (since we won't be supporting regex in beta)?
