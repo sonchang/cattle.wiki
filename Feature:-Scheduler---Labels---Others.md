@@ -19,9 +19,9 @@ From the standpoint of building/deploying/scaling an application consisting of a
 * For container labels/tags, do we want to introduce our own or just use docker's labels for containers?
 * Swarm currently uses environment variables for specifying constraints.  I'm thinking we just do the same for compatibility.
 * For this beta, is it sufficient to limit to just the following:
-  * Container constraints (where 'foo' is name of container):
-    * affinity:container==foo (goes to a host having container named 'foo')
-    * affinity:container!=foo (goes to a host that does not have container 'foo')
+  * Container constraints (where 'foo' is name of container or 'uuid'):
+    * affinity:container==foo (goes to a host having 'foo')
+    * affinity:container!=foo (goes to a host that does not have 'foo')
     * affinity:container=~foo
     * affinity:container!~foo
   * Host constraints:
