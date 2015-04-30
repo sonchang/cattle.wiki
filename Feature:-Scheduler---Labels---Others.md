@@ -18,8 +18,9 @@ From the standpoint of building/deploying/scaling an application consisting of a
 * Do we bother with docker daemon labels?  Currently, I'm just planning to use our own host labels.  (Importing of docker daemon labels into cattle?)
 * For container labels/tags, do we want to introduce our own or just use docker's labels for containers?
 * Swarm currently uses environment variables for specifying constraints.  I'm thinking we just do the same for compatibility.
-* Globbing support (since we won't be supporting regex in beta)
 * image label support?
+* For this beta, can we limit to just the following "foo == bar, "foo =~ bar", "foo != bar", "foo !~ bar"?
+* Globbing support (since we won't be supporting regex in beta)?
 
 # Functional design
 
@@ -45,7 +46,7 @@ where label_key can be a custom value or one of the following standard ones sour
 `-e affinity:image={image_name or id}`
 
 *Note: Soft affinities is specified using '=~' *
-*Note: globbing support*
+*Note: globbing support?*
 
 **Additional research:** Docker GET /exec/(id)/json returns info that is gathered by the **docker info** command.  However, how do we obtain this info without first deploying a container?
 
