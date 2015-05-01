@@ -22,19 +22,19 @@ From the standpoint of building/deploying/scaling an application consisting of a
   * Container constraints (where 'foo' is name of container or 'uuid'):
     * affinity:container==foo (goes to a host having 'foo')
     * affinity:container!=foo (goes to a host that does not have 'foo')
-    * affinity:container=~foo
-    * affinity:container!~foo
+    * affinity:container==~foo
+    * affinity:container!=~foo
   * Host constraints:
     * constraint:label_key==bar (goes to host with label_key=bar)
     * constraint:label_key!=bar
-    * constraint:label_key=~bar
-    * constraint:label_key!~bar
+    * constraint:label_key==~bar
+    * constraint:label_key!=~bar
 
   * Lower priority:
     * affinity:container_label==key=value (goes to a host having container with label: label_key=bar)
     * affinity:container_label!=key=value
-    * affinity:container_label=~key=value
-    * affinity:container_label!~key=value
+    * affinity:container_label==~key=value
+    * affinity:container_label!=~key=value
 
 * image label support?
 * Globbing support (since we won't be supporting regex in beta)?
@@ -62,7 +62,7 @@ where label_key can be a custom value or one of the following standard ones sour
 
 `-e affinity:image={image_name or id}`
 
-*Note: Soft affinities is specified using '=~' *
+*Note: Soft affinities is specified using '~' *
 *Note: globbing support?*
 
 **Additional research:** Docker GET /exec/(id)/json returns info that is gathered by the **docker info** command.  However, how do we obtain this info without first deploying a container?
