@@ -42,18 +42,18 @@ From the standpoint of building/deploying/scaling an application consisting of a
 # Service scenarios
 TODO: Most likely these rules will actually use ==~ instead of == (and !=~ instead of !=) to avoid falling into a case where no allocation is found
 
-*Service rule:* A: affinity:container==B (where A=3, B=1)
+**Service rule: A: affinity:container==B (where A=3, B=1)**
   * A1: affinity:container==B
   * A2: affinity:container==B
   * A3: affinity:container==B
 
-*Service rule:* A: affinity:container==B (where A=3, B=2)
+**Service rule: A: affinity:container==B (where A=3, B=2)**
 * I guess cycle through however many B's are available.  Likewise, if B's scale is larger than A's:
   * A1: affinity:container==B1
   * A2: affinity:container==B2
   * A3: affinity:container==B1
 
-*Service rule:* A: affinity:container!=A (where scale of A is 3)
+**Service rule: A: affinity:container!=A (where scale of A is 3)**
 * Initially A1 lands on any:
   * A1: affinity:container!=A1
   * A1: affinity:container!=A2
@@ -67,7 +67,7 @@ TODO: Most likely these rules will actually use ==~ instead of == (and !=~ inste
   * A3: affinity:container!=A2
   * A3: affinity:container!=A3
 
-*Service rule:* A: affinity:container!=B (where A=3, B=2)
+**Service rule: A: affinity:container!=B (where A=3, B=2)**
   * A1: affinity:container!=B1
   * A1: affinity:container!=B2
   * A2: affinity:container!=B1
