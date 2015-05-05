@@ -31,10 +31,10 @@ From the standpoint of building/deploying/scaling an application consisting of a
     * constraint:label_key!=~bar
 
   * Lower priority:
-    * affinity:container_label==key=value (goes to a host having container with label: label_key=bar)
-    * affinity:container_label!=key=value
-    * affinity:container_label==~key=value
-    * affinity:container_label!=~key=value
+    * affinity:container_label:key==value (goes to a host having container with label: label_key=bar)
+    * affinity:container_label:key!=value
+    * affinity:container_label:key==~value
+    * affinity:container_label:key!=~value
 
 * image label support?
 * Globbing support (since we won't be supporting regex in beta)?
