@@ -13,12 +13,24 @@ From the standpoint of building/deploying/scaling an application consisting of a
 * Try to be compatible with docker swarm's specifications for filtering
 * Try to provide capabilities somewhat equivalent to fleet and kubernetes
 
-# Outstanding questions/comments
+## Rancher labels for affinity rules
+* io.rancher.scheduler.affinity:container==foo (where foo is name of container or uuid)
+* io.rancher.scheduler.affinity:container!=foo
+* io.rancher.scheduler.affinity:container==~foo
+* io.rancher.scheduler.affinity:container!=~foo
 
-* Do we bother with docker daemon labels?  Currently, I'm just planning to use our own host labels.  (Importing of docker daemon labels into cattle?)
-* For container labels/tags, do we want to introduce our own or just use docker's labels for containers?
-* Swarm currently uses environment variables for specifying constraints.  I'm thinking we just do the same for compatibility.
-* For this beta, is it sufficient to limit to just the following:
+* io.rancher.scheduler.constraint:XYZ==ABC (where XYZ and ABC are key/value pairs for a host label)
+* io.rancher.scheduler.constraint:XYZ!=ABC
+* io.rancher.scheduler.constraint:XYZ==~ABC
+* io.rancher.scheduler.constraint:XYZ!=~ABC
+
+* io.rancher.scheduler.affinity:container_label:XYZ==ABC (where XYZ and ABC are key/value pairs for a container label)
+* io.rancher.scheduler.affinity:container_label:XYZ!=ABC
+* io.rancher.scheduler.affinity:container_label:XYZ==~ABC
+* io.rancher.scheduler.affinity:container_label:XYZ!=~ABC
+
+
+We'll continue to support swarm's environment variables as well for specifying affinity rules
   * Container constraints (where 'foo' is name of container or 'uuid'):
     * affinity:container==foo (goes to a host having 'foo')
     * affinity:container!=foo (goes to a host that does not have 'foo')
@@ -30,14 +42,11 @@ From the standpoint of building/deploying/scaling an application consisting of a
     * constraint:label_key==~bar
     * constraint:label_key!=~bar
 
-  * Lower priority:
+  * Rancher environment variables
     * affinity:container_label:key==value (goes to a host having container with label: label_key=bar)
     * affinity:container_label:key!=value
     * affinity:container_label:key==~value
     * affinity:container_label:key!=~value
-
-* image label support?
-* Globbing support (since we won't be supporting regex in beta)?
 
 # Service scenarios
 TODO: Most likely these rules will actually use ==~ instead of == (and !=~ instead of !=) to avoid falling into a case where no allocation is found
