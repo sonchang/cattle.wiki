@@ -14,6 +14,9 @@ From the standpoint of building/deploying/scaling an application consisting of a
 * Try to provide capabilities somewhat equivalent to fleet and kubernetes
 
 ## Rancher labels for affinity rules
+
+All of these values are just the key with no value.  The reason for this is because we want to allow the user to specify multiple rules without overriding each other.  For example, perhaps we want to have a soft affinity to one host but a hard anti-affinity to another.
+
 * io.rancher.scheduler.affinity:container==foo (where foo is name of container or uuid)
 * io.rancher.scheduler.affinity:container!=foo
 * io.rancher.scheduler.affinity:container==~foo
