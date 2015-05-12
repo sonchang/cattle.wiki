@@ -19,26 +19,26 @@ All of these values are just the key with no value.  The reason for this is beca
 
 Example:
 
-> io.rancher.scheduler.constraint:XYZ!=ABC
+> io.rancher.scheduler.constraint:XYZ{ne}ABC
 >
-> io.rancher.scheduler.constraint:XYZ==~DEF
+> io.rancher.scheduler.constraint:XYZ{eq~}DEF
 
 Labels:
 
-* io.rancher.scheduler.affinity:container==foo (where foo is name of container or uuid)
-* io.rancher.scheduler.affinity:container!=foo
-* io.rancher.scheduler.affinity:container==~foo
-* io.rancher.scheduler.affinity:container!=~foo
+* io.rancher.scheduler.affinity:container{eq}foo (where foo is name of container or uuid)
+* io.rancher.scheduler.affinity:container{ne}foo
+* io.rancher.scheduler.affinity:container{eq~}foo
+* io.rancher.scheduler.affinity:container{ne~}foo
 
-* io.rancher.scheduler.constraint:XYZ==ABC (where XYZ and ABC are key/value pairs for a host label)
-* io.rancher.scheduler.constraint:XYZ!=ABC
-* io.rancher.scheduler.constraint:XYZ==~ABC
-* io.rancher.scheduler.constraint:XYZ!=~ABC
+* io.rancher.scheduler.constraint:XYZ{eq}ABC (where XYZ and ABC are key/value pairs for a host label)
+* io.rancher.scheduler.constraint:XYZ{ne}ABC
+* io.rancher.scheduler.constraint:XYZ{eq~}ABC
+* io.rancher.scheduler.constraint:XYZ{ne~}ABC
 
-* io.rancher.scheduler.affinity:container_label:XYZ==ABC (where XYZ and ABC are key/value pairs for a container label)
-* io.rancher.scheduler.affinity:container_label:XYZ!=ABC
-* io.rancher.scheduler.affinity:container_label:XYZ==~ABC
-* io.rancher.scheduler.affinity:container_label:XYZ!=~ABC
+* io.rancher.scheduler.affinity:container_label:XYZ{eq}ABC (where XYZ and ABC are key/value pairs for a container label)
+* io.rancher.scheduler.affinity:container_label:XYZ{ne}ABC
+* io.rancher.scheduler.affinity:container_label:XYZ{eq~}ABC
+* io.rancher.scheduler.affinity:container_label:XYZ{ne~}ABC
 
 
 We'll continue to support swarm's environment variables as well for specifying affinity rules
