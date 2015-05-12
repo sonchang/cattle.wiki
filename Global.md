@@ -1,5 +1,6 @@
 # Pending question
 * Do we need to check for other allocation rules (affinity rules) for services that are marked as global?  I don't think **fleet** does this.  Only "host" label
+* For services, are these mutually exclusive (setting scale versus setting global)?
 
 # Current plan (assuming above answer is 'no')
 * Create a post process handler for **hostLabelMap.create** to check all services and start up the service on this new host if the host label matches.  Since it's just a host label, we probably don't even need to check with the allocator.
