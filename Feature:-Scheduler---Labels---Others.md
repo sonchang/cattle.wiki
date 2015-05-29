@@ -15,30 +15,26 @@ From the standpoint of building/deploying/scaling an application consisting of a
 
 ## Rancher labels for affinity rules
 
-All of these values are just the key with no value.  The reason for this is because we want to allow the user to specify multiple rules without overriding each other.  For example, perhaps we want to have a soft affinity to one host but a hard anti-affinity to another.
-
-Example:
-
 > io.rancher.scheduler.constraint:XYZ{ne}ABC
 >
 > io.rancher.scheduler.constraint:XYZ{eq~}DEF
 
 Labels:
 
-* io.rancher.scheduler.affinity:container{eq}foo (where foo is name of container or uuid)
-* io.rancher.scheduler.affinity:container{ne}foo
-* io.rancher.scheduler.affinity:container{eq~}foo
-* io.rancher.scheduler.affinity:container{ne~}foo
+* io.rancher.scheduler.affinity:container=foo (where foo is name of container or uuid)
+* io.rancher.scheduler.affinity:container_ne=foo,bar
+* io.rancher.scheduler.affinity:container_soft=foo,bar
+* io.rancher.scheduler.affinity:container_soft_ne=foo,bar
 
-* io.rancher.scheduler.constraint:XYZ{eq}ABC (where XYZ and ABC are key/value pairs for a host label)
-* io.rancher.scheduler.constraint:XYZ{ne}ABC
-* io.rancher.scheduler.constraint:XYZ{eq~}ABC
-* io.rancher.scheduler.constraint:XYZ{ne~}ABC
+* io.rancher.scheduler.affinity:host_label=XYZ=ABC (where XYZ and ABC are key/value pairs for a host label)
+* io.rancher.scheduler.affinity:host_label_ne=XYZ=ABC
+* io.rancher.scheduler.affinity:host_label_soft=XYZ=ABC,AAA=BBB
+* io.rancher.scheduler.affinity:host_label_soft_ne=XYZ=ABC
 
-* io.rancher.scheduler.affinity:container_label:XYZ{eq}ABC (where XYZ and ABC are key/value pairs for a container label)
-* io.rancher.scheduler.affinity:container_label:XYZ{ne}ABC
-* io.rancher.scheduler.affinity:container_label:XYZ{eq~}ABC
-* io.rancher.scheduler.affinity:container_label:XYZ{ne~}ABC
+* io.rancher.scheduler.affinity:container_label=XYZ=ABC (where XYZ and ABC are key/value pairs for a container label)
+* io.rancher.scheduler.affinity:container_label_ne=XYZ=ABC
+* io.rancher.scheduler.affinity:container_label_soft=XYZ=ABC
+* io.rancher.scheduler.affinity:container_label_soft_ne=XYZ=ABC
 
 
 We'll continue to support swarm's environment variables as well for specifying affinity rules
