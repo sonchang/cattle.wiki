@@ -21,5 +21,24 @@ In the `UI`, when a user wants to start an app, the user can either manually ent
 
 Using `rancher-compose`, the user can manually enter the template values or potentially specify a source for the values.  This allows many different options for scripting and automation.
 
+## Complications
+One common configuration for clustered apps is to have all the hosts in that cluster listed out in the configuration file for each node.
+
+For example, in a zookeeper cluster (quorum), each server may have a config file that looks like the following:
+
+    tickTime=2000
+    dataDir=/var/lib/zookeeper
+    clientPort=2181
+    initLimit=5
+    syncLimit=2
+    server.1=zoo1:2888:3888
+    server.2=zoo2:2888:3888
+    server.3=zoo3:2888:3888
+
+Each server would also have a separate config file called "myid" to identify which server it is.
+
+However, cattle schedules the containers within a service serially.  The first server container won't know yet which host the 2nd or 3rd server containers will be started on.  However, we might be able to solve this problem via DNS.
+
+
 ## Outside of Rancher
 Docker images for services will have to just take configuration from labels.  One possible mechanism is for the label to just specify where/how to pull down its configuration.  I wonder whether we want to build a config server?  Most likely not since I'm sure there are already a lot of existing solutions available.
