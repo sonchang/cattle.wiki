@@ -17,9 +17,9 @@ We can have **special** macros where the values are supplied by Cattle rather th
 
 Our existing .zip of docker+rancher compose .yml files can essentially be the "package" for an app.
 
-In the UI, when a user want to start an app, the user can either manually enter in all the values to be substituted for the macros in the compose .yml template files.  Or specify an external source of the config for the compose templates (we could potentially supply an XML or YML file format for the template values) and this file can be pulled down from a bunch of different file servers (AWS S3, saltstack file server, SFTP, etc...)
+In the `UI`, when a user wants to start an app, the user can either manually enter in all the values to be substituted for the macros in the compose .yml template files.  Or specify an external source of the config for the compose templates (we could potentially supply an XML or YML file format for the template values) and this file can be pulled down from a bunch of different file servers (AWS S3, saltstack file server, SFTP, etc...)
 
-Using rancher-compose, the user can manually enter the template values or potentially specify a source for the values.  This allows many different options for scripting and automation.
+Using `rancher-compose`, the user can manually enter the template values or potentially specify a source for the values.  This allows many different options for scripting and automation.
 
 ## Outside of Rancher
 Docker images for services will have to just take configuration from labels.  One possible mechanism is for the label to just specify where/how to pull down its configuration.  I wonder whether we want to build a config server?  Most likely not since I'm sure there are already a lot of existing solutions available.
