@@ -11,9 +11,9 @@ While we're configuring the service, for certain fields, the user can insert a m
 * health checks
 * etc...
 
-Also, the macro can either be scoped to the service or per instance. (We'll still need to figure out exactly how this will look like, especially for multi-value fields like port mappings or shared volumes).  
+Also, the macro can either be scoped to the **service** or **per instance**. (We'll still need to figure out exactly how this will look like, especially for multi-value fields like port mappings or shared volumes).  
 
-We can have *special* macros where the values are supplied by Cattle rather than user entered.  This is very useful for things like IP address for clustered applications.  (Once again, the specific and syntax for this will have to be fleshed out)
+We can have **special** macros where the values are supplied by Cattle rather than user entered.  This is very useful for things like IP address for clustered applications.  (Once again, the specific and syntax for this will have to be fleshed out)
 
 Our existing .zip of docker+rancher compose .yml files can essentially be the "package" for an app.
 
