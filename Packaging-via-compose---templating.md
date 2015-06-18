@@ -39,6 +39,18 @@ Each server would also have a separate config file called "myid" to identify whi
 
 However, cattle schedules the containers within a service serially.  The first server container won't know yet which host the 2nd or 3rd server containers will be started on.  However, we might be able to solve this problem via DNS.
 
+Potential `compose.yml.ftl` file (no user variables yet; however, we could potentially replace 2181 with something like **${zookeeper_client_port}** and have a separate file provide the metadata to describe **${zookeeper_client_port}**.  Below: **nodes** and **node_id** are auto-populated):
+
+    zk_cluster:
+      labels:
+        service: zookeeper
+        io.rancher.scheduler.affinity:container_label_ne: service=zookeeper
+      environment:
+        ZOO_KEEPER_CLIENT_PORT:2181
+        ZOO_KEEPER_SERVERS:<#list nodes as node>${node.server_name}:2888:3888<#if node_has_next>,</#if></#list>
+        ZOO_KEEPER_MYID:${node_id}
+      image:
+        sonchang/zookeeper
 
 ## Outside of Rancher
 Docker images for services will have to just take configuration from labels.  One possible mechanism is for the label to just specify where/how to pull down its configuration.  I wonder whether we want to build a config server?  Most likely not since I'm sure there are already a lot of existing solutions available.
