@@ -1,0 +1,1 @@
+* jooq select queries that utilize a lot of joins (fetching DNS entries).  We don't select specific columns.  It looks like all columns for all joined tables are fetched.
