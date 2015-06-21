@@ -63,4 +63,8 @@ Example:
         offlimits_host_label:
           type: string
 
-`fields_metadata` allows package builders to specify a list of user supplied fields with type and default values.  These field values can be substituted in the other parts of the compose file.  This `compose.yml` file can now be packaged, distributed, and essentially hidden or abstracted for application builders.
+`fields_metadata` allows package builders to specify a list of user supplied fields with type and default values.  These field values can be substituted in the other parts of the compose file.
+
+# Packaged, distributed, abstracted for application builders
+
+This `compose.yml` file can now be packaged, distributed, and essentially hidden or abstracted for application builders.
