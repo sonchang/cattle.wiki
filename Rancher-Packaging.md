@@ -72,6 +72,7 @@ Example:
 * ${cardinal_number}: for scaled services, this is the cardinal number in the scale
 * ${host}: domain name for individual host within the service
 * ${domain_name}: domain name for service
+* ${all_domain_names}: comma-separated list of all host domain names within the service
 * ...TODO
 
 # Packaged, distributed, abstracted for application builders
