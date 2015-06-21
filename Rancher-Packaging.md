@@ -44,6 +44,8 @@ Example:
         io.rancher.scheduler.affinity:host_label_ne: ${offlimits_host_label}
       ports:
         - "${port}"
+      environment:
+        - DEBUG
       tty: true
       image: ubuntu:14.04.2
       stdin_open: true
@@ -64,6 +66,13 @@ Example:
           type: string
 
 `fields_metadata` allows package builders to specify a list of user supplied fields with type and default values.  These field values can be substituted in the other parts of the compose file.
+
+# Special cattle supplied runtime environment variables
+${cardinal_number}: for scaled services, this is the cardinal number in the scale
+${host}: domain name for individual host within the service
+${domain_name}: domain name for service
+...
+TODO
 
 # Packaged, distributed, abstracted for application builders
 
