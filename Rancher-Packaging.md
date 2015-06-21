@@ -3,8 +3,8 @@ Imagine having a global repository of applications or micro-services that can be
 
 Example:
 
-1. Lets say you have 3 hosts.
-2. You've decided you want to use **zookeeper** in your application and would like it to run it in a clustered manner (a quorum of 3).
+* Lets say you have 3 hosts.
+* You've decided you want to use **zookeeper** in your application and would like it to run it in a clustered manner (a quorum of 3).
 
 From the cattle UI:
 
