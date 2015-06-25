@@ -75,16 +75,23 @@ To do this variable substitution, it might be nice to know a little bit more abo
     user_fields_metadata:
       port:
         type: int
-        description: "This is the API port"
+        description: "API port #"
         default: 8080
       db_user:
         type: string
+        description: "DB user"
       some_option:
         type: enum
         options:
         - 'option1'
         - 'option2'
         - 'option3'
+
+Some things to note:
+
+* _In the above example, we define "port".  However, since this could be a commonly used one, it's possible for us to have predefined ones.  Although, I think this will cause more confusion._
+* _Also, if nothing is declared, but a variable substitution is used, it will just be interpreted as a 'string' type with no description._
+* _For places where we want the literal text ${foo} and not do substitution on it, we can use an escaping mechanism._
 
 Since the user will not know what host the service is deployed to, information like **${host_name}** will be substituted automatically by cattle. **${host_name}** can be part of a set of **system_fields_metadata**.  These **system_fields_metadata** are special cattle supplied runtime environment variables.
 
