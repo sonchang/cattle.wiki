@@ -107,6 +107,7 @@ If the user is starts up this service in the UI, cattle is able to examine the `
 
 ### Potential API
 | Type of data | Request | Response |
+|----|----|----|
 | Host information | `curl http://10.42.102.189/v1/{deployment_unit_id}/host` | JSON data |
 | Service data.  Service data can include: user inputted data, info about the entire service including links to other hosts for cluster configs | `curl http://10.42.102.189/v1/{deployment_unit_id}/service-data` | JSON data |
 
