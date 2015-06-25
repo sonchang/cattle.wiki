@@ -113,6 +113,7 @@ If the user is starts up this service in the UI, cattle is able to examine the `
 Request: `curl http://10.42.102.189/v1/{deployment_unit_id}/config_data`
 
 Response:
+
     {
        'host_name': 'serviceA1',
        'service_domain': 'serviceA',
@@ -135,6 +136,8 @@ A very rudimentary UI may be the same UI used right now to create a service exce
 * In all other places where a free form text field exists, it's possible for the user to enter a macro substitution variable instead
 * Not sure what's the best way for handling non-free form text fields
 
+I think one use case that might happen often is a user spends time to try to get an actual service instance working properly.  Then they might want to package it so someone else can easily install it.
+
 # Rancher Catalog
 
 ## Recap of "packaging" above
@@ -150,6 +153,12 @@ The `bootstrap.sh` script that pulls down data from a meta-data server can be us
 
 ## Repository, visibility scope/sharing rules
 
-If everything is encapsulated into essentially a `.yml` file (which includes a reference to the specific docker image), this can easily be stored as a **cattle** resource.  As a simple cattle resource, we can build whatever ACL or sharing rules we want to limit who has access to this "service package".  
+If everything is encapsulated into essentially a `.yml` file (which includes a reference to the specific docker image), this can easily be stored as a **cattle** resource.  As a simple cattle resource, we can build whatever ACL or sharing rules we want, in order to limit who has access to this "service package".  
+
+At minimal we should have the following scopes:
+
+- Public (anyone has access)
+- Environment
+
 
 # Example
