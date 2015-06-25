@@ -79,6 +79,12 @@ To do this variable substitution, it might be nice to know a little bit more abo
         default: 8080
       db_user:
         type: string
+      some_option:
+        type: enum
+        options:
+        - 'option1'
+        - 'option2'
+        - 'option3'
 
 Since the user will not know what host the service is deployed to, information like **${host_name}** will be substituted automatically by cattle. **${host_name}** can be part of a set of **system_fields_metadata**.  These **system_fields_metadata** are special cattle supplied runtime environment variables.
 
