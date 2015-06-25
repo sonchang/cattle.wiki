@@ -183,4 +183,27 @@ Choosing **'Authoring Service'**, takes you to the authoring UI (See above).
 
 Choosing **'Install Service'** provides a list of available services according to the visibility scope/sharing rules we decide on above.
 
-# Example
+# Initial list of targeted services
+* zookeeper
+* etcd
+* kubernetes
+* swarm
+* mesos
+* prometheus
+* rancher-volume
+* mysql
+* redis
+* hadoop
+* spark
+* wordpress
+* drone
+* jenkins
+* elk
+* kafka
+* cassandra
+* mongodb
+* ceph
+* gluster
+* consul
+* docker-registry
+
