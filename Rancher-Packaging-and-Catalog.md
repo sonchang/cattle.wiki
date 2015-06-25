@@ -25,12 +25,16 @@ It would be nice if it was possible to package this service up generically.  Lik
 
 There are 2 elements to the proposal which are mostly orthogonal to each other:
 
-1. **Rancher Package**: How to generically package services?
+1. **Service Package**: How to generically package services?
 2. **Rancher Catalog**: How to manage or distribute these "packages"?
 
 I listed "Rancher Package" first since I think it's necessary to solidify this concept first before delving into "Rancher Catalog".
 
-# Rancher Package
+But ultimately, it would be nice to author reusable services or applications (service package), and package it into something easy to understand, and can easily be distribute/shared, and run in other environments.
+
+# Service Package
+
+In this document, I've used the term "service package".  Using an analogy, a **service package** is like a java **class** as a **service** is to an **instance** of the class.
 
 ## `rancher-compose`
 
@@ -79,8 +83,8 @@ To do this variable substitution, it might be nice to know a little bit more abo
 Since the user will not know what host the service is deployed to, information like **${host_name}** will be substituted automatically by cattle. **${host_name}** can be part of a set of **system_fields_metadata**.  These **system_fields_metadata** are special cattle supplied runtime environment variables.
 
 * ${cardinal_number}: for scaled services, this is the cardinal number in the scale
-* ${host}: domain name for individual host within the service
-* ${domain_name}: domain name for service
+* ${host_name}: domain name for individual host within the service
+* ${service_domain}: domain name for service
 * ${all_domain_names}: comma-separated list of all host domain names within the service
 * ...TODO
 
@@ -106,31 +110,46 @@ If the user is starts up this service in the UI, cattle is able to examine the `
     2. The server should be able to operate in a cluster with ideally a redundant data store
 
 ### Potential API
-| Type of data | Request | Response |
-|----|----|----|
-| Host information | `curl http://10.42.102.189/v1/{deployment_unit_id}/host` | JSON data |
-| Service data.  Service data can include: user inputted data, info about the entire service including links to other hosts for cluster configs | `curl http://10.42.102.189/v1/{deployment_unit_id}/service-data` | JSON data |
+Request: `curl http://10.42.102.189/v1/{deployment_unit_id}/config_data`
 
-## Packaging technical design
-TODO
+Response:
+    {
+       'host_name': 'serviceA1',
+       'service_domain': 'serviceA',
+       'ip_address': '10.42.103.123',
+       'cardinal_number': 1,
+       'all_domain_names': 'serviceA1,serviceA2,serviceA3',
+
+       'log_dir': '/var/log',
+       'port': '8080',
+       'other_server_url': 'http://someotherserver:8081/v1',
+        etc...
+    }
+
+## Authoring "service packages" in the UI
+TODO!!
+
+A very rudimentary UI may be the same UI used right now to create a service except:
+
+* Addition of new tab for specifying user fields
+* In all other places where a free form text field exists, it's possible for the user to enter a macro substitution variable instead
+* Not sure what's the best way for handling non-free form text fields
 
 # Rancher Catalog
 
 ## Recap of "packaging" above
 From the above packaging discussion, it is likely that a **"service package"**, will likely consist of a `compose-template.yml` file with a **custom Docker image** that has a `bootstrap.sh` script to potentially pull down config data from a meta-data server.  The `.yml` file can serve 2 purposes:
+
 1. Enumerate and describe what fields users need to provide data for
 2. Do the proper substitutions to establish the proper container runtime environment
 
 The `bootstrap.sh` script that pulls down data from a meta-data server can be useful for:
+
 1. To avoid putting sensitive data in the `compose` file
 2. Provide easily runtime data after the container has been deployed (for example, IP address)
 
 ## Repository, visibility scope/sharing rules
 
+If everything is encapsulated into essentially a `.yml` file (which includes a reference to the specific docker image), this can easily be stored as a **cattle** resource.  As a simple cattle resource, we can build whatever ACL or sharing rules we want to limit who has access to this "service package".  
 
 # Example
-
-
-# Packaged, distributed, abstracted for application builders
-
-This `compose.yml` file can now be packaged, distributed, and essentially hidden or abstracted for application builders.
