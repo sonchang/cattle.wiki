@@ -10,6 +10,7 @@ Example:
       ports:
         - 8080
       environment:
+        - HOST_NAME=foo1
         - DB_USER=service_user
         - DB_PASSWORD=some_password
       image: sonchang/service_a
@@ -27,26 +28,26 @@ There are 2 elements to the proposal which are mostly orthogonal to each other:
 1. **Rancher Package**: How to generically package services?
 2. **Rancher Catalog**: How to manage or distribute these "packages"?
 
-I listed "Rancher Package" first since I think it's necessary to understand and solidify this concept first before delving into "Rancher Catalog".
+I listed "Rancher Package" first since I think it's necessary to solidify this concept first before delving into "Rancher Catalog".
 
 # Rancher Package
 
 ## `rancher-compose`
 
-With `rancher-compose`, we're almost there.
-
-**Compose** allows us to specify how an entire application or individual services are defined.  However, services often require some degree of configuration: passwords, log directories, port numbers, host names, etc... 
+`rancher-compose` allows us to specify how an entire application or individual services are defined.  However, services often require some degree of configuration: passwords, log directories, exposed port numbers, host names, what system capabilities are exposed, etc... 
 
 There are many ways this can be achieved:
 
-* A custom docker image can be built with the configuration already baked in the image
-* The service itself or some bootstrapping script can pull down these configuration values from some server.  However, the location of this server as well as connection credentials will still need to be supplied somehow.
-* Configuration data can be specified in the environment variables in the compose file.
+* A custom docker image can be built with the configuration already baked in the image **(however, this doesn't solve the exposed ports, mounted volumes, and linux capabilities)**
+* The service itself or some bootstrapping script can pull down these configuration values from some server.  However, the location of this server as well as connection credentials will still need to be supplied somehow. **Also, once again this doesn't solve the container's runtime configuration: ports, volumes, networking, linux capabilities.**
+* Configuration data can be specified in the environment variables in the compose file **(Not recommended for passing in secrets like passwords)**
 * A mixture of the above mechanism can be used.  For example, the location for a configuration server + the connection credentials can be specified in environment variables.
 
-## Generalizing `rancher-compose`
+_For secrets, a system like *keywhiz* should probably be used_
 
-What if we were able to generalize the `compose.yml` file?  By replacing all the environment configuration information with a macro, we now have a `generic-compose.yml` file template.  In the below example, we have the same .yml file except some values have been substituted with a macro of the form **${name}**.
+## Generalizing `compose.yml` to `compose-template.yml`
+
+What if we created a `compose-template.yml` file by replacing all the environment configuration information with a macro?  In the below example, we have the same .yml file except some values have been substituted with a macro of the form **${name}**.
 
 Example:
 
@@ -56,13 +57,14 @@ Example:
       ports:
         - ${port}
       environment:
+        - HOST_NAME=${host_name}
         - DB_USER=${db_user}
         - DB_PASSWORD=${db_password}
       image: sonchang/service_a
       volumes:
         - ${log_dir}
 
-With a generic `.yml` template file like above, we can feed it through a pre-processor to do the variable substitutions to produce a **concrete** compose file that can be used by docker `compose`.
+With a generic `.yml` template file like above, we can feed it through a pre-processor to do the variable substitutions to produce a **concrete** compose file that can be fed to docker `compose`.
 
 To do this variable substitution, it might be nice to know a little bit more about these variables.  One possibility is to define this in a new field **user_fields_metadata** within a .yml file (or could just be part of the service .yml file).
 
@@ -74,7 +76,7 @@ To do this variable substitution, it might be nice to know a little bit more abo
       db_user:
         type: string
 
-Some applications may require information that is only known by cattle when the service is actually started up.  For example, host name.  So it may be useful to have a set of **system_fields_metadata**.  These **system_fields_metadata** are special cattle supplied runtime environment variables.
+Since the user will not know what host the service is deployed to, information like **${host_name}** will be substituted automatically by cattle. **${host_name}** can be part of a set of **system_fields_metadata**.  These **system_fields_metadata** are special cattle supplied runtime environment variables.
 
 * ${cardinal_number}: for scaled services, this is the cardinal number in the scale
 * ${host}: domain name for individual host within the service
@@ -82,29 +84,50 @@ Some applications may require information that is only known by cattle when the 
 * ${all_domain_names}: comma-separated list of all host domain names within the service
 * ...TODO
 
+## How do we know about these variables and how do we get these values?
+
+### From UI
+If the user is starts up this service in the UI, cattle is able to examine the `compose-template.yml` file to discover what are the user input fields.  The UI can then prompt for those and cattle can do the variable substitutions, feed it into rancher-compose to execute the various cattle API calls to launch the service.
+
+### Command line
+`rancher-compose` binary (or some pre-processor binary that pipes into `rancher-compose`) can read the `compose-template.yml` file to discover what are the user input fields.  It can then prompt the user to enter them from the command prompt.  This allows for scripting and possibly integration with other systems.
+
+## Meta-data Server
+
+1. For user supplied data, we could use a meta-data server to "save" or store the values after they've been inputted.  There can be an option in the UI and CLI to specify to retrieve from this server instead of prompting the user.  **These values would have to be namespaced according to the project/service name.**
+
+2. For system supplied data, the server will have to determine the values programmatically.
+
+### Some questions
+
+1. This meta-data server can be used in many different ways.  It can be used in the `compose-template.yml` variable substitution.  It can also be used by some `bootstrap.sh` script within the Docker image to pull down configuration data to auto-configure itself.  The **connection info** for the meta-data server as well as the **service's deployment_unit ID** can be passed into the `bootstrap.sh` so it knows how to fetch information about itself.
+2. This server can potentially just be:
+    1. The **cattle** server or an **entirely new server**.  If this server is separate from **cattle**, it'll still likely have to have access to cattle's data.
+    2. The server should be able to operate in a cluster with ideally a redundant data store
+
+### Potential API
+| Type of data | Request | Response |
+| Host information | `curl http://10.42.102.189/v1/{deployment_unit_id}/host` | JSON data |
+| Service data.  Service data can include: user inputted data, info about the entire service including links to other hosts for cluster configs | `curl http://10.42.102.189/v1/{deployment_unit_id}/service-data` | JSON data |
+
+## Packaging technical design
+TODO
+
 # Rancher Catalog
 
-Imagine having a global repository of applications or micro-services that can be easily deployed into any environment with essentially just a click of a button.
+## Recap of "packaging" above
+From the above packaging discussion, it is likely that a **"service package"**, will likely consist of a `compose-template.yml` file with a **custom Docker image** that has a `bootstrap.sh` script to potentially pull down config data from a meta-data server.  The `.yml` file can serve 2 purposes:
+1. Enumerate and describe what fields users need to provide data for
+2. Do the proper substitutions to establish the proper container runtime environment
 
-Example:
+The `bootstrap.sh` script that pulls down data from a meta-data server can be useful for:
+1. To avoid putting sensitive data in the `compose` file
+2. Provide easily runtime data after the container has been deployed (for example, IP address)
 
-* Lets say you have 3 hosts.
-* You've decided you want to use **zookeeper** in your application and would like it to run it in a clustered manner (a quorum of 3).
+## Repository, visibility scope/sharing rules
 
-From the cattle UI:
 
-3. You find **zookeeper** in a repository of applications, select it, and click **Install**.
-4. You fill out a form with some minimal configuration information (some of which have default values available).
-5. You click **Start services**.
-6. You now have a zookeeper cluster that you can use in conjunction with other components in your application.
-
-Or from the command line:
-
-3. You download a .zip file representing a zookeeper package.
-4. You run `rancher-compose` supplying it the .zip file.
-5. You fill out a form with some minimal configuration information (some of which have default values available).
-6. You now have a zookeeper cluster that you can use in conjunction with other components in your application.
-
+# Example
 
 
 # Packaged, distributed, abstracted for application builders
