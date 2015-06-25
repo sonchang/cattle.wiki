@@ -166,5 +166,10 @@ At minimal we should have the following scopes:
 - Public (anyone has access)
 - Environment
 
+In the **Services** tab, in addition to the existing **'Add Service'** option, we can potentially introduce **'Author Service'** and **'Install Service'**.
+
+Choosing **'Authoring Service'**, takes you to the authoring UI (See above).
+
+Choosing **'Install Service'** provides a list of available services according to the visibility scope/sharing rules we decide on above.
 
 # Example
