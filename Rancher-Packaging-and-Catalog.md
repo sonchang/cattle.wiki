@@ -142,6 +142,8 @@ A very rudimentary UI may be the same UI used right now to create a service exce
 * In all other places where a free form text field exists, it's possible for the user to enter a macro substitution variable instead
 * Not sure what's the best way for handling non-free form text fields
 
+![](https://github.com/sonchang/images/blob/master/img2.png)
+
 I think one use case that might happen often is a user spends time to try to get an actual service instance working properly.  Then they might want to package it so someone else can easily install it.
 
 # Rancher Catalog
@@ -167,6 +169,8 @@ At minimal we should have the following scopes:
 - Environment
 
 In the **Services** tab, in addition to the existing **'Add Service'** option, we can potentially introduce **'Author Service'** and **'Install Service'**.
+
+![](https://github.com/sonchang/images/blob/master/img1.png)
 
 Choosing **'Authoring Service'**, takes you to the authoring UI (See above).
 
