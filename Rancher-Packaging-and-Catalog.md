@@ -89,7 +89,6 @@ To do this variable substitution, it might be nice to know a little bit more abo
 
 Some things to note:
 
-* _In the above example, we define "port".  However, since this could be a commonly used one, it's possible for us to have predefined ones.  Although, I think this will cause more confusion._
 * _Also, if nothing is declared, but a variable substitution is used, it will just be interpreted as a 'string' type with no description._
 * _For places where we want the literal text ${foo} and not do substitution on it, we can use an escaping mechanism._
 
@@ -111,7 +110,7 @@ If the user is starts up this service in the UI, cattle is able to examine the `
 
 ## Meta-data Server
 
-1. For user supplied data, we could use a meta-data server to "save" or store the values after they've been inputted.  There can be an option in the UI and CLI to specify to retrieve from this server instead of prompting the user.  **These values would have to be namespaced according to the project/service name.**
+1. For user supplied data, we could use a meta-data server to "save" or store the values after they've been inputted.  There can be an option in the UI and CLI to specify to retrieve from this server instead of prompting the user.  **These values would have to be namespaced according to the environment/project name.**
 
 2. For system supplied data, the server will have to determine the values programmatically.
 
@@ -141,9 +140,10 @@ Response:
     }
 
 ## Authoring "service packages" in the UI
-TODO!!
+Most likely for phase 1 of development, the UI will just allow you to text edit the compose yml file.
 
-A very rudimentary UI may be the same UI used right now to create a service except:
+A better UI may be developed in the future.
+One idea is that it could be similar to the existing UI for creating a new Service with the following modifications:
 
 * Addition of new tab for specifying user fields
 * In all other places where a free form text field exists, it's possible for the user to enter a macro substitution variable instead
@@ -167,13 +167,9 @@ The `bootstrap.sh` script that pulls down data from a meta-data server can be us
 2. Provide easily runtime data after the container has been deployed (for example, IP address)
 
 ## Repository, visibility scope/sharing rules
+If everything is encapsulated into essentially a `.yml` file (which includes a reference to the specific docker image), this can easily be represented as just a txt file.
 
-If everything is encapsulated into essentially a `.yml` file (which includes a reference to the specific docker image), this can easily be stored as a **cattle** resource.  As a simple cattle resource, we can build whatever ACL or sharing rules we want, in order to limit who has access to this "service package".  
-
-At minimal we should have the following scopes:
-
-- Public (anyone has access)
-- Environment
+Current thought here is to provide integration with other repositories such as github.  These other repositories can then handle versioning and potentially visibility scope and sharing rules.
 
 In the **Services** tab, in addition to the existing **'Add Service'** option, we can potentially introduce **'Author Service'** and **'Install Service'**.
 
@@ -206,4 +202,3 @@ Choosing **'Install Service'** provides a list of available services according t
 * gluster
 * consul
 * docker-registry
-
