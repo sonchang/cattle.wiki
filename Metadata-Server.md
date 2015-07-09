@@ -2,7 +2,7 @@
 
 ## Rancher
 
-The following 2 environment variables will be defined in the container:
+The following 2 environment variables will be defined in the container allowing docker image bootstrapping scripts to access the metadata server to access information:
 - METADATA_CONNECTION_URL=http://52.10.215.107:8500/v1/kv/
 
 - DEPLOYMENT_UNIT_ID=5/test1/s4/f58ce48e-a4d5-4c1b-905f-ee3b15ccf115
