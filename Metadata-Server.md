@@ -26,6 +26,7 @@ Considerations:
 - Do we want more a key/value pair similar to EC2 or more a full data structure like Consul?
   - Key/value pairs will likely result in more individual requests made.  But also, at the same time, sometimes not all information is available at the same time (for example, host information for all instances in the service might not be available immediately).  With individual requests, they each can have their own response code.
 - The concept of some revision number makes sense within cattle's `ConfigUpdate` framework for managing the configs for agents.  However, in this context, it's not clear what would delineate a new revision?  Perhaps, just a `timestamp` might make more sense.
+- I'm also wondering how much of the HTTP framework do we want to use (since I was using `consul` for the POC, I didn't have control over this).  Some headers that could be useful are: Last-Modified, Content-Type, Content-Encoding, Date, Expires)
 
 Future Enhancements:
 - Scope visibility via essentially an API token which would be another environment variable passed in.  For example, from within that container, we shouldn't be able to query for metadata for a service in a different account.
