@@ -17,7 +17,7 @@ The following 2 environment variables will be defined in the container allowing 
 |service_domain| domain name for the service |
 |*all_hosts| This might not be necessary since maybe this is just returned if the `deploymentUnitId` folder is removed above.  Example: `/accountId/stack/service` ( minus the `deploymentUnitId` ).  This can return a JSON structure with a list of links to the other deploymentUnits: `[ '5/test1/s4/f58ce48e-a4d5-4c1b-905f-ee3b15ccf115', '5/test1/s4/f58ce48e-a4d5-4c1b-905f-ee3b15ccf117', '5/test1/s4/f58ce48e-a4d5-4c1b-905f-ee3b15ccf118' ]`   Or rather than links we can return the expanded JSON structure to avoid repeated requests to the server. |
 |port| |
-|image||
+|image| I really don't think we need this since we should really know what image we're currently in.  But EC2 has AMI as a piece of metadata|
 |volumes||
 |service_name||
 
