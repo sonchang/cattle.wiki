@@ -5,10 +5,17 @@ Setup is 2 hosts: `A`, `B`
 
 Stack is: `test1`
 
-**compose.yml:**
-
+**compose.yml:** (combined docker + rancher ymls)
+    lb:
+      image: sonchang/netscaler (obviously will not be sonchang/netscaler)
+      labels:
+        io.rancher.vip_consumer: true
+      links:
+      - web:web
+      - db:db
     web:
       image: nginx
+      scale: 1
       links:
       - db
     db:
