@@ -6,6 +6,7 @@ Setup is 2 hosts: `A`, `B`
 Stack is: `test1`
 
 **compose.yml:** (combined docker + rancher ymls)
+
     lb:
       image: sonchang/netscaler (obviously will not be sonchang/netscaler)
       labels:
@@ -158,12 +159,7 @@ with
           "type": "SNIP"
         }
       }
+
 # External load balancing
-lb:
-  image: sonchang/netscaler
-  ports:
-  - 80
-  - 82:81
-  links:
-  - web:web
+
 
