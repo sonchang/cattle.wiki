@@ -27,7 +27,7 @@ Containers are deployed as follows:
 
 Since cattle will see that a "VIP consumer" is specified for the stack???, it will create a DNS entry that points the **web** and **db** services to the WEB_VIP and DB_VIP.
 
-Netscaler controller container will periodically poll metadata service with:
+Netscaler controller container will periodically poll metadata service (FUTURE enhancement: possibly subscribe to events):
 
 http://metadata:8083/latest/stacks
 
