@@ -126,6 +126,8 @@ For each of the services, the controller will program the Netscaler to load bala
         }
       }
 
+* For **web** service, similar to above
+
 # NOTE
 When Netscaler (nme image) is deployed into cattle's managed network, we'll need to also create a SNIP within Netscaler using the rancher IP for the container.
 
