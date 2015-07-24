@@ -65,11 +65,80 @@ The same stack metadata answer will be on both hosts since containers from the s
 For each of the services, the controller will program the Netscaler to load balance the service's IP to the individual IPs of the containers for that service.  In the above example, the following REST API calls will be made:
 
 * For **db** service:
-  * Create service "test1_db_1": POST to /nitro/v1/config/service with: { "service": { "name": "test1_db_1", "servicetype": "ANY", "ip": "10.42.110.1", "port" : "*" } }
-  * Create service "test1_db_2": POST to /nitro/v1/config/service with: { "service": { "name": "test1_db_2", "servicetype": "ANY", "ip": "10.42.128.3", "port" : "*" } }
-  * Create lbvserver "test1_db": 
-  * Bind lbvserver to services
+  * Create service "test1_db_1":
 
+ POST to `/nitro/v1/config/service`
+ with:
+
+      {
+        "service": {
+          "name": "test1_db_1",
+          "servicetype": "ANY",
+          "ip": "10.42.110.1",
+          "port" : "*"
+        }
+      }
+
+  * Create service "test1_db_2":
+
+ POST to `/nitro/v1/config/service`
+ with:
+
+      {
+        "service": {
+          "name": "test1_db_2",
+          "servicetype": "ANY",
+          "ip": "10.42.128.3",
+          "port" : "*"
+        }
+      }
+
+  * Create lbvserver "test1_db":
+
+ POST to `/nitro/v1/config/lbvserver`
+ with:
+
+      {
+        "lbvserver": {
+          "name": "test1_db",
+          "servicetype": "ANY",
+          "ipv46": "%{DB_VIP}",
+          "port" : "*"
+        }
+      }
+
+  * Bind lbvserver to services:
+
+  POST to `/nitro/v1/config/lbvserver_service_binding/test1_db`
+  with:
+
+      {
+        "lbvserver_service_binding": {
+          "name": "test1_db",
+          "servicename": "test1_db_1",
+        }
+      }
+
+      {
+        "lbvserver_service_binding": {
+          "name": "test1_db",
+          "servicename": "test1_db_2",
+        }
+      }
+
+# NOTE
+When Netscaler (nme image) is deployed into cattle's managed network, we'll need to also create a SNIP within Netscaler using the rancher IP for the container.
+
+POST to `/nitro/v1/config/nsip`
+with
+
+      {
+        "nsip": {
+          "ipaddress": "10.42.0.123", // should be rancher IP for nme container
+          "netmask": "255.255.0.0",
+          "type": "SNIP"
+        }
+      }
 # External load balancing
 lb:
   image: sonchang/netscaler
