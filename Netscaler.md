@@ -1,9 +1,9 @@
 # Internal load balancing
 **Example:**
 
-Setup is 2 hosts: A, B
+Setup is 2 hosts: `A`, `B`
 
-Stack is: test1
+Stack is: `test1`
 
 **compose.yml:**
 
@@ -17,10 +17,15 @@ Stack is: test1
 
 Containers are deployed as follows:
 
-- A: web, db1, netscaler global container (including cattle controller)
-- B: db2, netscaler global container (including cattle controller)
+- A:
+  - web
+  - db1
+  - netscaler global container (including cattle controller)
+- B:
+  - db2
+  - netscaler global container (including cattle controller)
 
-Since cattle will see that a "VIP consumer" is specified for the stack???, it will create a DNS entry that points the **web** and **db** services to individual VIPs.
+Since cattle will see that a "VIP consumer" is specified for the stack???, it will create a DNS entry that points the **web** and **db** services to the WEB_VIP and DB_VIP.
 
 Netscaler controller container will periodically poll metadata service with:
 
@@ -127,6 +132,11 @@ For each of the services, the controller will program the Netscaler to load bala
       }
 
 * For **web** service, similar to above
+
+## Rancher controller for Netscaler
+
+* A hash value of the response from the metadata server can be used (unless there's timestamp info), or some other sequential # can be used to detect when changes occur within cattle (scale up/down, new services, etc...)
+* Also, the controller will need to be able to easily diff the changes and make the appropriate Netscaler API calls.
 
 # NOTE
 When Netscaler (nme image) is deployed into cattle's managed network, we'll need to also create a SNIP within Netscaler using the rancher IP for the container.
